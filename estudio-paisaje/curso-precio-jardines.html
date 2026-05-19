@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cómo pones precio a tus diseños de jardines</title>
+  <style>
+    /* ─── Reset ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #222; line-height: 1.6; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; }
+
+    /* ─── Variables ─── */
+    :root {
+      --verde: #2d5a27;
+      --verde-claro: #4a8c3f;
+      --verde-bg: #f0f5ee;
+      --oscuro: #1a1a1a;
+      --gris: #f7f7f5;
+      --texto: #333;
+      --borde: #e0e0e0;
+    }
+
+    /* ─── Barra de urgencia ─── */
+    .ep-urgencia {
+      background: var(--oscuro);
+      color: #fff;
+      text-align: center;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .ep-urgencia span {
+      color: #a8d5a2;
+    }
+
+    /* ─── Hero ─── */
+    .ep-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 60px 24px;
+    }
+    .ep-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--verde-claro);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .ep-hero h1 {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--oscuro);
+      margin-bottom: 16px;
+    }
+    .ep-hero-sub {
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+    .ep-hero-meta {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .ep-meta-item {
+      font-size: 13px;
+      color: #666;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ep-meta-item strong {
+      color: var(--oscuro);
+    }
+    .ep-btn-principal {
+      display: inline-block;
+      background: var(--verde);
+      color: #fff;
+      padding: 16px 32px;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      transition: background 0.2s;
+    }
+    .ep-btn-principal:hover { background: var(--verde-claro); }
+    .ep-precio-hero {
+      font-size: 14px;
+      color: #888;
+      margin-top: 12px;
+    }
+    .ep-precio-hero strong {
+      font-size: 22px;
+      color: var(--oscuro);
+    }
+    .ep-hero-imagen {
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--verde-bg);
+      aspect-ratio: 4/5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ep-hero-imagen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ep-placeholder {
+      color: #aaa;
+      font-size: 13px;
+      text-align: center;
+      padding: 24px;
+    }
+
+    /* ─── Pain points ─── */
+    .ep-pain {
+      background: var(--gris);
+      padding: 60px 24px;
+    }
+    .ep-section-titulo {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--oscuro);
+      margin-bottom: 40px;
+    }
+    .ep-pain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .ep-pain-item {
+      background: #fff;
+      border-radius: 10px;
+      padding: 28px 24px;
+      border-left: 4px solid var(--verde-claro);
+    }
+    .ep-pain-item .ep-icono {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .ep-pain-item p {
+      font-size: 15px;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    /* ─── Solución ─── */
+    .ep-solucion {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 60px 24px;
+      text-align: center;
+    }
+    .ep-solucion p {
+      font-size: 18px;
+      color: #444;
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+    .ep-solucion .ep-destacado {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--oscuro);
+      background: var(--verde-bg);
+      border-radius: 8px;
+      padding: 20px 28px;
+      margin: 28px 0;
+      font-style: italic;
+    }
+
+    /* ─── Resultados ─── */
+    .ep-resultados {
+      background: var(--verde);
+      color: #fff;
+      padding: 60px 24px;
+    }
+    .ep-resultados .ep-section-titulo { color: #fff; }
+    .ep-resultados-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .ep-resultado-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .ep-check {
+      width: 24px;
+      height: 24px;
+      background: #a8d5a2;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--verde);
+      margin-top: 2px;
+    }
+    .ep-resultado-item p {
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    /* ─── Contenido del curso ─── */
+    .ep-contenido {
+      padding: 60px 24px;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .ep-contenido-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .ep-modulo {
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .ep-modulo-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--verde-claro);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .ep-modulo h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--oscuro);
+      margin-bottom: 6px;
+    }
+    .ep-modulo p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    /* ─── Bonus ─── */
+    .ep-bonus {
+      background: var(--verde-bg);
+      border: 2px dashed var(--verde-claro);
+      border-radius: 12px;
+      padding: 32px;
+      max-width: 680px;
+      margin: 40px auto;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .ep-bonus-icono {
+      font-size: 48px;
+      flex-shrink: 0;
+    }
+    .ep-bonus-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--verde-claro);
+      margin-bottom: 6px;
+    }
+    .ep-bonus h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--oscuro);
+      margin-bottom: 8px;
+    }
+    .ep-bonus p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    /* ─── Para quién ─── */
+    .ep-para-quien {
+      background: var(--gris);
+      padding: 60px 24px;
+    }
+    .ep-para-quien-lista {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .ep-para-quien-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--borde);
+    }
+    .ep-para-quien-item:last-child { border-bottom: none; }
+    .ep-para-quien-item .ep-icono { font-size: 24px; flex-shrink: 0; }
+    .ep-para-quien-item p { font-size: 16px; color: #444; }
+    .ep-para-quien-item strong { color: var(--oscuro); }
+
+    /* ─── Docente ─── */
+    .ep-docente {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 60px 24px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .ep-docente-foto {
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--verde-bg);
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ep-docente-foto img { width: 100%; height: 100%; object-fit: cover; }
+    .ep-docente-nombre {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--oscuro);
+      margin-bottom: 4px;
+    }
+    .ep-docente-titulo {
+      font-size: 14px;
+      color: var(--verde-claro);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .ep-docente-bio {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.7;
+    }
+    .ep-docente-stats {
+      display: flex;
+      gap: 24px;
+      margin-top: 24px;
+    }
+    .ep-stat {
+      text-align: center;
+    }
+    .ep-stat-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--verde);
+    }
+    .ep-stat-label {
+      font-size: 12px;
+      color: #888;
+    }
+
+    /* ─── Testimonios ─── */
+    .ep-testimonios {
+      background: var(--gris);
+      padding: 60px 24px;
+    }
+    .ep-testimonios-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 880px;
+      margin: 36px auto 0;
+    }
+    .ep-testimonio {
+      background: #fff;
+      border-radius: 10px;
+      padding: 24px;
+      border-top: 3px solid var(--verde-claro);
+    }
+    .ep-testimonio-texto {
+      font-size: 15px;
+      color: #444;
+      line-height: 1.6;
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+    .ep-testimonio-autor {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--oscuro);
+    }
+    .ep-testimonio-cargo {
+      font-size: 12px;
+      color: #999;
+    }
+    .ep-placeholder-testimonio {
+      background: var(--verde-bg);
+      border-radius: 10px;
+      padding: 24px;
+      border: 2px dashed var(--borde);
+      text-align: center;
+      color: #aaa;
+      font-size: 13px;
+    }
+
+    /* ─── CTA final ─── */
+    .ep-cta {
+      background: var(--oscuro);
+      color: #fff;
+      padding: 70px 24px;
+      text-align: center;
+    }
+    .ep-cta h2 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .ep-cta p {
+      font-size: 17px;
+      color: #ccc;
+      margin-bottom: 36px;
+    }
+    .ep-precio-bloque {
+      margin-bottom: 32px;
+    }
+    .ep-precio-label {
+      font-size: 13px;
+      color: #aaa;
+      margin-bottom: 4px;
+    }
+    .ep-precio-valor {
+      font-size: 48px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .ep-precio-clp {
+      font-size: 20px;
+      color: #aaa;
+    }
+    .ep-btn-cta {
+      display: inline-block;
+      background: #fff;
+      color: var(--oscuro);
+      padding: 18px 48px;
+      border-radius: 6px;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 20px;
+      transition: background 0.2s;
+    }
+    .ep-btn-cta:hover { background: #e8f0e6; }
+    .ep-pagos {
+      font-size: 13px;
+      color: #888;
+      margin-top: 16px;
+    }
+    .ep-garantia {
+      font-size: 13px;
+      color: #aaa;
+      margin-top: 12px;
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 768px) {
+      .ep-hero {
+        grid-template-columns: 1fr;
+        padding: 40px 20px;
+        text-align: center;
+      }
+      .ep-hero h1 { font-size: 26px; }
+      .ep-hero-imagen { order: -1; max-width: 280px; margin: 0 auto; }
+      .ep-hero-meta { justify-content: center; }
+      .ep-pain-grid { grid-template-columns: 1fr; }
+      .ep-resultados-grid { grid-template-columns: 1fr; }
+      .ep-contenido-grid { grid-template-columns: 1fr; }
+      .ep-bonus { flex-direction: column; text-align: center; }
+      .ep-docente { grid-template-columns: 1fr; text-align: center; }
+      .ep-docente-foto { max-width: 200px; margin: 0 auto; }
+      .ep-docente-stats { justify-content: center; }
+      .ep-testimonios-grid { grid-template-columns: 1fr; }
+      .ep-cta h2 { font-size: 24px; }
+      .ep-precio-valor { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DE URGENCIA -->
+  <div class="ep-urgencia">
+    📅 Inicia el <span>miércoles 27 de mayo</span> · 2 sesiones · Online · <span>Cupos limitados</span>
+  </div>
+
+  <!-- HERO -->
+  <section class="ep-hero">
+    <div>
+      <p class="ep-label">Taller intensivo online</p>
+      <h1>¿Diseñas jardines y siempre cobras de menos?</h1>
+      <p class="ep-hero-sub">
+        Aprende a poner precio a tus diseños con criterio, método y seguridad.
+        Sin cobrar de ojo. Sin dudar frente al cliente.
+      </p>
+      <div class="ep-hero-meta">
+        <span class="ep-meta-item">🗓️ <strong>27 mayo 2026</strong></span>
+        <span class="ep-meta-item">🕕 <strong>18:30 – 21:00 hrs</strong></span>
+        <span class="ep-meta-item">💻 <strong>Online</strong></span>
+        <span class="ep-meta-item">⏱ <strong>6 horas en total</strong></span>
+      </div>
+      <a href="#ep-inscripcion" class="ep-btn-principal">INSCRIBIRME →</a>
+      <p class="ep-precio-hero">Valor del taller: <strong>$98.000</strong></p>
+    </div>
+    <div class="ep-hero-imagen">
+      <!-- REEMPLAZAR con foto real de M. Eugenia -->
+      <p class="ep-placeholder">📷 Foto de M. Eugenia<br>(reemplazar con imagen real)</p>
+    </div>
+  </section>
+
+  <!-- PAIN POINTS -->
+  <section class="ep-pain">
+    <h2 class="ep-section-titulo">¿Te suena conocido?</h2>
+    <div class="ep-pain-grid">
+      <div class="ep-pain-item">
+        <div class="ep-icono">😰</div>
+        <p>Cada vez que un cliente te pregunta el precio, dudás antes de responder — aunque hayas trabajado horas en el diseño.</p>
+      </div>
+      <div class="ep-pain-item">
+        <div class="ep-icono">😤</div>
+        <p>Terminás un proyecto, mandás el cobro y te quedás con la sensación de que cobrarste demasiado poco para lo que trabajaste.</p>
+      </div>
+      <div class="ep-pain-item">
+        <div class="ep-icono">😟</div>
+        <p>No sabés cómo explicarle al cliente por qué tu trabajo vale lo que vale — y a veces terminás bajando el precio antes de que te lo pidan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUCIÓN -->
+  <section class="ep-solucion">
+    <h2 class="ep-section-titulo">Esto no es un problema de talento.<br>Es un problema de metodología.</h2>
+    <p>
+      La mayoría de los diseñadores de jardines cobra de ojo porque nadie les enseñó a calcular sus honorarios de forma profesional.
+      No saben cuánto vale su hora, no tienen una estructura de cobro y no saben cómo presentarla con seguridad.
+    </p>
+    <div class="ep-destacado">
+      "No vendes metros cuadrados. Vendes creatividad + experiencia."
+      <br><small style="font-weight:400; font-size:14px;">— M. Eugenia Pérez, Arquitecta Paisajista</small>
+    </div>
+    <p>
+      Este taller te da exactamente lo que necesitás: un método claro, herramientas concretas y la seguridad para cobrar lo que tu trabajo realmente vale.
+    </p>
+  </section>
+
+  <!-- RESULTADOS -->
+  <section class="ep-resultados">
+    <h2 class="ep-section-titulo">Al terminar este taller vas a poder:</h2>
+    <div class="ep-resultados-grid">
+      <div class="ep-resultado-item">
+        <div class="ep-check">✓</div>
+        <p>Calcular tus honorarios con un método claro, no a ojo ni comparándote con otros</p>
+      </div>
+      <div class="ep-resultado-item">
+        <div class="ep-check">✓</div>
+        <p>Saber exactamente cuánto vale tu hora de trabajo y cómo ajustarla según el proyecto</p>
+      </div>
+      <div class="ep-resultado-item">
+        <div class="ep-check">✓</div>
+        <p>Presentarle al cliente una Carta de Honorarios clara y profesional, sin vergüenza</p>
+      </div>
+      <div class="ep-resultado-item">
+        <div class="ep-check">✓</div>
+        <p>Entender qué tipo de clientes tenés y cómo adaptar tu cobro a cada proyecto</p>
+      </div>
+      <div class="ep-resultado-item">
+        <div class="ep-check">✓</div>
+        <p>Dejar de trabajar de más por de menos — y empezar a valorar tu trabajo como profesional</p>
+      </div>
+      <div class="ep-resultado-item">
+        <div class="ep-check">✓</div>
+        <p>Usar una tabla Excel lista para calcular cualquier proyecto desde el primer día</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENIDO -->
+  <section class="ep-contenido">
+    <h2 class="ep-section-titulo">¿Qué vemos en el taller?</h2>
+    <div class="ep-contenido-grid">
+      <div class="ep-modulo">
+        <p class="ep-modulo-num">Módulo 01</p>
+        <h3>Diagnóstico inicial</h3>
+        <p>¿Cómo estás poniendo precio hoy? Identificamos tus dificultades reales antes de cambiar nada.</p>
+      </div>
+      <div class="ep-modulo">
+        <p class="ep-modulo-num">Módulo 02</p>
+        <h3>Tipos de proyectos y clientes</h3>
+        <p>No todos los proyectos son iguales. Aprenderás a diferenciarlos y ajustar tu cobro a cada caso.</p>
+      </div>
+      <div class="ep-modulo">
+        <p class="ep-modulo-num">Módulo 03</p>
+        <h3>Análisis profesional</h3>
+        <p>¿Cuánto vale realmente tu hora? ¿Quién es tu cliente ideal? Análisis concreto de tu situación.</p>
+      </div>
+      <div class="ep-modulo">
+        <p class="ep-modulo-num">Módulo 04</p>
+        <h3>Etapas del proyecto</h3>
+        <p>Revisamos cada etapa de un diseño y su nivel de complejidad para que no dejes nada sin cobrar.</p>
+      </div>
+      <div class="ep-modulo">
+        <p class="ep-modulo-num">Módulo 05</p>
+        <h3>Carta de Honorarios</h3>
+        <p>Cómo estructurarla, cómo presentarla y cómo usarla como herramienta profesional con cada cliente.</p>
+      </div>
+      <div class="ep-modulo">
+        <p class="ep-modulo-num">Módulo 06</p>
+        <h3>Casos prácticos</h3>
+        <p>Ejemplos reales para aplicar todo lo aprendido. Salís con la metodología ya probada.</p>
+      </div>
+    </div>
+
+    <!-- BONUS -->
+    <div class="ep-bonus">
+      <div class="ep-bonus-icono">🎁</div>
+      <div>
+        <p class="ep-bonus-label">De regalo</p>
+        <h3>Tabla Excel lista para usar</h3>
+        <p>Una planilla ya armada para que calcules tus honorarios en cualquier proyecto, desde el primer día que termines el taller. Sin empezar de cero.</p>
+        <!-- AGREGAR captura de pantalla de la tabla cuando esté disponible -->
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUIÉN -->
+  <section class="ep-para-quien">
+    <h2 class="ep-section-titulo">Este taller es para vos si...</h2>
+    <div class="ep-para-quien-lista">
+      <div class="ep-para-quien-item">
+        <span class="ep-icono">🌿</span>
+        <p>Sos <strong>diseñador/a de jardines o paisajista</strong> y querés profesionalizar la forma en que cobrás tu trabajo</p>
+      </div>
+      <div class="ep-para-quien-item">
+        <span class="ep-icono">📐</span>
+        <p>Sos <strong>aficionado/a al paisajismo</strong> y estás empezando a recibir clientes pero no sabés bien cómo estructurar tus honorarios</p>
+      </div>
+      <div class="ep-para-quien-item">
+        <span class="ep-icono">🎓</span>
+        <p>Sos <strong>estudiante de paisajismo</strong> y querés llegar al mercado laboral con herramientas reales, no solo conocimiento técnico</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCENTE -->
+  <section class="ep-docente">
+    <div class="ep-docente-foto">
+      <!-- REEMPLAZAR con foto real de M. Eugenia -->
+      <p class="ep-placeholder">📷 Foto M. Eugenia<br>(reemplazar)</p>
+    </div>
+    <div>
+      <p class="ep-label">Tu docente</p>
+      <h2 class="ep-docente-nombre">M. Eugenia Pérez C.</h2>
+      <p class="ep-docente-titulo">Arquitecta Paisajista · Postítulo PUC · Fundadora de Estudio Paisaje</p>
+      <p class="ep-docente-bio">
+        Con más de 25 años de experiencia en diseño de jardines, M. Eugenia ha pasado por las mismas dudas que hoy enfrentan
+        cientos de diseñadores: cuánto cobrar, cómo explicarlo, cómo no quedarse fuera por precio sin trabajar de más por menos.
+        <br><br>
+        Ha sido docente en diversas universidades chilenas y ha asesorado importantes oficinas de arquitectura del país.
+        Hoy comparte en este taller la metodología exacta que ella misma usa y enseña hace años.
+      </p>
+      <div class="ep-docente-stats">
+        <div class="ep-stat">
+          <div class="ep-stat-num">25+</div>
+          <div class="ep-stat-label">años de experiencia</div>
+        </div>
+        <div class="ep-stat">
+          <div class="ep-stat-num">500+</div>
+          <div class="ep-stat-label">alumnos formados</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="ep-testimonios">
+    <h2 class="ep-section-titulo">Lo que dicen quienes ya tomaron el taller</h2>
+    <div class="ep-testimonios-grid">
+      <!-- REEMPLAZAR con testimonios reales cuando estén disponibles -->
+      <div class="ep-placeholder-testimonio">
+        💬 Testimonio alumno/a 1<br><small>(agregar cuando esté disponible)</small>
+      </div>
+      <div class="ep-placeholder-testimonio">
+        💬 Testimonio alumno/a 2<br><small>(agregar cuando esté disponible)</small>
+      </div>
+      <div class="ep-placeholder-testimonio">
+        💬 Testimonio alumno/a 3<br><small>(agregar cuando esté disponible)</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="ep-cta" id="ep-inscripcion">
+    <h2>Empezá a cobrar lo que tu trabajo vale</h2>
+    <p>Taller intensivo online · 2 sesiones · Miércoles 27 de mayo · 18:30 hrs</p>
+
+    <div class="ep-precio-bloque">
+      <p class="ep-precio-label">Valor del taller</p>
+      <div class="ep-precio-valor">$98.000 <span class="ep-precio-clp">CLP</span></div>
+    </div>
+
+    <!-- Este botón debe reemplazarse por el botón de checkout de JumpSeller -->
+    <a href="#" class="ep-btn-cta">INSCRIBIRME AHORA →</a>
+
+    <p class="ep-pagos">Transferencia · Tarjeta de crédito · Débito · PayPal</p>
+    <p class="ep-garantia">Cupos limitados · Pago confirma tu inscripción · ¿Dudas? Escríbenos al WhatsApp</p>
+  </section>
+
+</body>
+</html>
